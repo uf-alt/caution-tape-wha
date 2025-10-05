@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Split-Screen Developer Layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation - Reused from existing */
+        .minimal-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #21262d;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #58a6ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .brand:hover {
+            color: #79c0ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c9d1d9;
+            text-decoration: none;
+            position: relative;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #58a6ff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #58a6ff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content - Split Layout */
+        .main-content {
+            padding-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* Left Panel - Image Section */
+        .image-panel {
+            background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(88, 166, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(40, 167, 69, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* ASCII Art Border */
+        .ascii-frame {
+            position: relative;
+            z-index: 2;
+        }
+
+        .ascii-top, .ascii-bottom {
+            font-size: 0.75rem;
+            color: #30363d;
+            letter-spacing: 0.05em;
+            margin: 0.5rem 0;
+            white-space: pre;
+            font-family: monospace;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            padding: 1rem;
+            border: 2px solid #30363d;
+            border-radius: 8px;
+            background: rgba(13, 17, 23, 0.8);
+        }
+
+        .profile-image {
+            width: 240px;
+            height: 240px;
+            display: block;
+            border-radius: 4px;
+            border: 1px solid #21262d;
+            object-fit: cover;
+            background: #21262d;
+            filter: grayscale(20%);
+            transition: filter 0.3s ease;
+        }
+
+        .profile-wrapper:hover .profile-image {
+            filter: grayscale(0%);
+        }
+
+        .image-label {
+            margin-top: 1rem;
+            text-align: center;
+            color: #7d8590;
+            font-size: 0.85rem;
+        }
+
+        .image-label::before {
+            content: '< ';
+        }
+
+        .image-label::after {
+            content: ' />';
+        }
+
+        /* Right Panel - Content Section */
+        .content-panel {
+            background: #0d1117;
+            display: flex;
+            align-items: center;
+            padding: 4rem 3rem;
+            border-left: 1px solid #21262d;
+        }
+
+        .content-inner {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .content-header {
+            margin-bottom: 2rem;
+        }
+
+        .prompt-line {
+            color: #7d8590;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .prompt-line::before {
+            content: 'user@portfolio:~$ ';
+            color: #58a6ff;
+        }
+
+        .content-header h1 {
+            font-size: 3rem;
+            color: #c9d1d9;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .role {
+            font-size: 1.3rem;
+            color: #58a6ff;
+            border-left: 3px solid #58a6ff;
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .blurb {
+            font-size: 1.05rem;
+            color: #8b949e;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .blurb p {
+            margin-bottom: 1rem;
+        }
+
+        /* Social Links - Command List Style */
+        .social-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(33, 38, 45, 0.5);
+            border-left: 2px solid #30363d;
+            border-radius: 4px;
+        }
+
+        .social-section h3 {
+            font-size: 0.85rem;
+            color: #7d8590;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .social-section h3::before {
+            content: '# ';
+        }
+
+        .social-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 1rem;
+            background: rgba(13, 17, 23, 0.8);
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            color: #58a6ff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(88, 166, 255, 0.1);
+            border-color: #58a6ff;
+            transform: translateX(4px);
+        }
+
+        .social-link::before {
+            content: '→ ';
+            color: #7d8590;
+            margin-right: 0.5rem;
+        }
+
+        /* Line numbers decoration */
+        .line-numbers {
+            position: absolute;
+            left: 3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.75rem;
+            color: #30363d;
+            line-height: 2;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .content-panel {
+                border-left: none;
+                border-top: 1px solid #21262d;
+            }
+
+            .social-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="minimal-nav">
+        <a href="#" class="brand">DevBrand</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#works">Works</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <!-- Left Panel: Image with ASCII Decoration -->
+        <div class="image-panel">
+            <div class="ascii-frame">
+                <div class="ascii-top">┌─────────────────────────┐</div>
+                <div class="profile-wrapper">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Crect fill='%2321262d' width='240' height='240'/%3E%3Ctext fill='%237d8590' font-family='monospace' font-size='14' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3E240 x 240%3C/text%3E%3C/svg%3E"
+                         alt="Jane Developer - Full Stack Engineer"
+                         class="profile-image">
+                    <div class="image-label">img src="profile.jpg"</div>
+                </div>
+                <div class="ascii-bottom">└─────────────────────────┘</div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Content -->
+        <div class="content-panel">
+            <div class="line-numbers">
+                1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15
+            </div>
+
+            <div class="content-inner">
+                <div class="content-header">
+                    <div class="prompt-line">cat about.md</div>
+                    <h1>Jane Developer</h1>
+                    <p class="role">Full Stack Engineer & Open Source Contributor</p>
+                </div>
+
+                <div class="blurb">
+                    <p>
+                        Building elegant solutions with modern web technologies.
+                        Passionate about clean code, developer experience, and
+                        creating tools that make life easier.
+                    </p>
+                </div>
+
+                <div class="social-section">
+                    <h3>External Links</h3>
+                    <div class="social-list">
+                        <a href="#" class="social-link">GitHub</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Email</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

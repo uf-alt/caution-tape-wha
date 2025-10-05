@@ -1,0 +1,125 @@
+version: "1.0.0"
+generatedBy: "edp-6-mcp"
+timestamp: "2025-10-05T16:45:00Z"
+originalIntent: "Implement About Me page based on PRD with terminal two-column layout (240px image left, text right), accessible via /about route, matching homepage terminal aesthetic"
+
+scope:
+  allowedPaths:
+    - "index.html"           # Update navigation links
+    - "css/styles.css"       # Add About page CSS
+    - "js/script.js"         # May need to update for about.html compatibility
+  forbiddenPaths:
+    - ".git/"
+    - ".edp_intent/"
+    - ".superdesign/"
+    - "html/"                # Empty directory, not used
+  newFiles:
+    - "about.html"           # Main About page HTML file
+    - "images/profile-placeholder.svg"  # 240x240px profile image placeholder
+
+apiContracts: []  # Static HTML site, no API contracts
+
+componentStructure:
+  - name: "AboutPageLayout"
+    type: "html-section"
+    elements:
+      - ".about-section"     # Main container
+      - ".about-title"       # Page heading with terminal prompt
+      - ".about-content"     # Two-column grid container
+      - ".profile-container" # Left column: terminal-framed image
+      - ".about-text"        # Right column: text content
+      - ".social-links"      # Social link buttons with icons
+    cssClasses:
+      - ".terminal-header"
+      - ".terminal-dots"
+      - ".dot" (.red, .yellow, .green)
+      - ".terminal-title"
+      - ".profile-image"
+      - ".social-list"
+      - ".social-link"
+      - ".social-icon"
+
+acceptanceCriteria:
+  - id: "AC-001"
+    description: "About page accessible via /about route"
+    given: "User navigates to /about or clicks About nav link"
+    when: "Browser loads about.html"
+    then: "About page renders with all content visible"
+
+  - id: "AC-002"
+    description: "Two-column layout displays correctly"
+    given: "Viewport width >= 1024px"
+    when: "About page loads"
+    then: "Image container 280px wide on left, text content fills remaining space on right, 3rem gap between columns"
+
+  - id: "AC-003"
+    description: "Profile image displays in terminal frame"
+    given: "About page loaded"
+    when: "Profile container renders"
+    then: "Terminal header with dots and title visible, 240x240px image displays below with border"
+
+  - id: "AC-004"
+    description: "All text content visible and styled"
+    given: "About page loaded"
+    when: "Right column renders"
+    then: "Name (h2 with > prefix), role (with // prefix), blurb, and social links all visible with correct styling"
+
+  - id: "AC-005"
+    description: "Social links display with icons and hover effects"
+    given: "About page loaded"
+    when: "User hovers over social link button"
+    then: "Button background brightens, border highlights, box shadow appears, button lifts 2px"
+
+  - id: "AC-006"
+    description: "Visual consistency with homepage"
+    given: "Homepage and About page open"
+    when: "Comparing visual styling"
+    then: "Colors match (#58a6ff blue, #0d1117 bg, #c9d1d9 text), fonts match (Consolas monospace), terminal aesthetic consistent"
+
+  - id: "AC-007"
+    description: "Navigation works bidirectionally"
+    given: "User on homepage or About page"
+    when: "User clicks navigation links"
+    then: "Can navigate from Home to About and back, active page indication optional"
+
+  - id: "AC-008"
+    description: "Accessibility requirements met"
+    given: "About page loaded"
+    when: "Screen reader or accessibility audit runs"
+    then: "Profile image has descriptive alt text, semantic HTML used (h1, h2, p, nav), keyboard navigation works"
+
+nonGoals:
+  - "Mobile responsive design (desktop-only per PRD)"
+  - "Animated text effects (homepage has them, About does not need)"
+  - "JavaScript interactivity beyond navigation scroll effect"
+  - "Backend data fetching or form submissions"
+  - "Image optimization or lazy loading"
+  - "Additional pages (Works, Contact, etc.)"
+  - "SEO optimization or meta tags beyond basics"
+  - "Analytics integration"
+
+complexityBudget:
+  maxNewFunctions: 0         # No new JS functions needed
+  maxNewFiles: 2             # about.html + profile image
+  maxLinesOfCode: 350        # ~300 lines CSS + ~50 lines HTML structure
+  maxDependencies: 0         # No external dependencies
+
+patternReuse:
+  fromHomepage:
+    - ".minimal-nav"         # 100% reuse
+    - ".brand"               # 100% reuse
+    - ".nav-links"           # 100% reuse
+    - ".main-content"        # 90% reuse (same padding pattern)
+    - ".terminal-header"     # 100% reuse (from hero section)
+    - ".terminal-dots"       # 100% reuse
+    - ".dot"                 # 100% reuse
+  fromMockup:
+    - ".about-section"       # New container pattern
+    - ".about-content"       # New two-column grid
+    - ".profile-container"   # Extends terminal-header pattern
+    - ".social-links"        # New icon button pattern
+
+simplicityAssessment:
+  score: 9/10
+  justification: "Straightforward file creation and CSS extraction. No complex logic, build system, or dependencies. Only 'complexity' is ensuring visual consistency, which is mitigated by direct CSS copying from approved mockup."
+  complexity_above_minimal: []

@@ -82,6 +82,18 @@ body {
 
 .main-content {
     padding-top: 80px;
+    /* min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center; */
+}
+
+.main-content-about-me {
+    padding-top: 80px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .hero-section {
@@ -292,5 +304,144 @@ body {
     }
     .hero-section::before {
         animation: none;
+    }
+}
+
+/* About Page Styles */
+.about-section {
+    max-width: 1000px;
+    width: 100%;
+    padding: 4rem 2rem;
+}
+
+.about-title {
+    font-size: 2.5rem;
+    color: #58a6ff;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* .about-title::before {
+    content: '$ cat about.txt';
+    display: block;
+    font-size: 0.9rem;
+    color: #7d8590;
+    margin-bottom: 0.5rem;
+} */
+
+/* Two-Column Layout */
+.about-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin: 0 auto;
+}
+
+/* Left Column - Terminal-Framed Image */
+.profile-container {
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.profile-image {
+    width: 240px;
+    height: 240px;
+    display: block;
+    margin: 20px;
+    border: 2px solid #30363d;
+    border-radius: 4px;
+    background: #21262d;
+    object-fit: cover;
+}
+
+/* Right Column - Content */
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    color: #58a6ff;
+    margin-bottom: 0.25rem;
+}
+
+.about-text h2::before {
+    content: '> ';
+    color: #7d8590;
+}
+
+.role {
+    font-size: 1.1rem;
+    color: #8b949e;
+    font-style: italic;
+}
+
+.blurb {
+    font-size: 1rem;
+    color: #c9d1d9;
+    line-height: 1.7;
+}
+
+/* Social Links - Icon Button Style */
+.social-links {
+    margin-top: 1rem;
+}
+
+.social-links h3 {
+    font-size: 0.85rem;
+    color: #7d8590;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.social-list {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(88, 166, 255, 0.1);
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    color: #58a6ff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: rgba(88, 166, 255, 0.2);
+    border-color: #58a6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(88, 166, 255, 0.2);
+}
+
+.social-icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+@media (max-width: 1024px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .profile-container {
+        max-width: 280px;
+        margin: 0 auto;
     }
 }
