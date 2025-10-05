@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Window Navigation - Concept 3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        /* Terminal Window Navigation */
+        .terminal-window-nav {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(13, 17, 23, 0.95);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            min-width: 500px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .terminal-window-nav.scrolled {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            background: rgba(13, 17, 23, 0.98);
+        }
+
+        .nav-terminal-header {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: #21262d;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .nav-terminal-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-dot:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-dot.red { background: #ff5f56; }
+        .nav-dot.yellow { background: #ffbd2e; }
+        .nav-dot.green { background: #27ca3f; }
+
+        .nav-terminal-title {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: #7d8590;
+        }
+
+        .nav-content {
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            color: #58a6ff;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-brand::before {
+            content: '>';
+            color: #7d8590;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c9d1d9;
+            text-decoration: none;
+            font-size: 0.85rem;
+            position: relative;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '> ';
+            color: #7d8590;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(88, 166, 255, 0.1);
+            color: #58a6ff;
+        }
+
+        .nav-links a:hover::before {
+            color: #58a6ff;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            padding-top: 90px; /* Space for navigation */
+        }
+
+        .hero-section {
+            height: calc(100vh - 90px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #21262d 100%);
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(56, 139, 253, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(40, 167, 69, 0.1) 0%, transparent 50%);
+            animation: pulse 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            text-align: left;
+            max-width: 800px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            background: rgba(13, 17, 23, 0.8);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: #21262d;
+            border-radius: 8px 8px 0 0;
+            margin: -2rem -2rem 1rem -2rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27ca3f; }
+
+        .terminal-title {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: #7d8590;
+        }
+
+        .prompt-line {
+            color: #58a6ff;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .hero-text {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: bold;
+            margin-bottom: 2rem;
+            color: #58a6ff;
+        }
+
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            background: #0d1117;
+        }
+
+        .content-section p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            color: #8b949e;
+            line-height: 1.7;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .content-section p::before {
+            content: '// ';
+            color: #7d8590;
+            font-family: 'Consolas', monospace;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .terminal-window-nav {
+                min-width: 90%;
+                left: 5%;
+                transform: none;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="terminal-window-nav" id="terminalWindowNav">
+        <div class="nav-terminal-header">
+            <div class="nav-terminal-dots">
+                <div class="nav-dot red"></div>
+                <div class="nav-dot yellow"></div>
+                <div class="nav-dot green"></div>
+            </div>
+            <div class="nav-terminal-title">navigation.app</div>
+        </div>
+        <div class="nav-content">
+            <a href="#" class="nav-brand">localhost</a>
+            <ul class="nav-links">
+                <li><a href="#home">home</a></li>
+                <li><a href="#about">about</a></li>
+                <li><a href="#works">works</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="terminal-title">hero-animation.html</div>
+                </div>
+                <div class="prompt-line">user@localhost:~/projects$ echo "Welcome to My Page"</div>
+                <h1 class="hero-text">Welcome to My Page</h1>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <p>This concept creates a visual hierarchy with a mini terminal window for navigation above the main hero terminal.</p>
+            <p>The navigation window includes interactive terminal controls and maintains the terminal aesthetic throughout.</p>
+            <p>Terminal-style command prefixes (>) create consistency with the hero section's command-line interface.</p>
+            <p>The centered floating design distinguishes navigation from content while preserving terminal metaphors.</p>
+            <p>This approach creates the strongest thematic integration between navigation and hero components.</p>
+        </section>
+    </main>
+
+    <script>
+        // Scroll detection for enhanced shadow effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('terminalWindowNav');
+            if (window.scrollY > 30) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Interactive terminal dots (optional enhancement)
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                if (this.classList.contains('red')) {
+                    // Minimize animation
+                    const nav = document.getElementById('terminalWindowNav');
+                    nav.style.transform = 'translateX(-50%) scale(0.8)';
+                    setTimeout(() => {
+                        nav.style.transform = 'translateX(-50%) scale(1)';
+                    }, 200);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

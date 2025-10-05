@@ -1,0 +1,90 @@
+version: "1.0.0"
+generatedBy: "edp-6-mcp"
+timestamp: "2025-09-28T16:35:00Z"
+originalIntent: "do_pla @.superdesign\\design_iterations\\ide_minimal_developer_1.html"
+scope:
+  allowedPaths:
+    - "index.html"
+    - "html/index.html"
+    - "css/styles.css"
+    - "js/script.js"
+  forbiddenPaths:
+    - ".superdesign/"
+    - ".git/"
+    - ".claude/"
+    - ".mcp.json"
+    - "sticky left-brand navigation bar.md"
+    - "sticky_leftbrand_navigationbar_PRD.md"
+  newFiles: []
+apiContracts:
+  - name: "StickyNavigation"
+    type: "html-component"
+    params:
+      - name: "brandText"
+        type: "string"
+      - name: "navLinks"
+        type: "array"
+    returns: "navigation-element"
+    required: true
+  - name: "ScrollShadowHandler"
+    type: "function"
+    params:
+      - name: "scrollThreshold"
+        type: "number"
+      - name: "navElement"
+        type: "HTMLElement"
+    returns: "void"
+    required: true
+  - name: "NavHoverEffects"
+    type: "css-animation"
+    params:
+      - name: "hoverState"
+        type: "boolean"
+      - name: "transitionDuration"
+        type: "duration"
+    returns: "visual-feedback"
+    required: true
+acceptanceCriteria:
+  - id: "AC-001"
+    description: "Sticky navigation bar remains fixed at top of viewport"
+    given: "Page loads and user scrolls"
+    when: "User scrolls down the page"
+    then: "Navigation bar stays visible at top of screen"
+  - id: "AC-002"
+    description: "Brand element displays on left side with terminal blue color"
+    given: "Navigation is visible"
+    when: "User views the navigation bar"
+    then: "Brand text appears on left in #58a6ff color with hover effect"
+  - id: "AC-003"
+    description: "Three navigation links display on right side"
+    given: "Navigation is rendered"
+    when: "User views navigation links"
+    then: "Home, About, Works links appear on right side with underline hover effect"
+  - id: "AC-004"
+    description: "Shadow appears when user scrolls past threshold"
+    given: "User is at top of page with no shadow"
+    when: "User scrolls down more than 50px"
+    then: "Subtle shadow appears below navigation bar"
+  - id: "AC-005"
+    description: "Hero section adjusts for navigation height"
+    given: "Navigation is implemented"
+    when: "Page loads"
+    then: "Hero section height accounts for navigation bar (calc(100vh - 80px))"
+  - id: "AC-006"
+    description: "Navigation integrates with existing terminal color scheme"
+    given: "Navigation is styled"
+    when: "User views both navigation and hero sections"
+    then: "Colors and fonts maintain consistency with terminal theme"
+nonGoals:
+  - "Mobile responsive navigation (desktop-only per PRD)"
+  - "Dropdown menus or complex navigation interactions"
+  - "Navigation link routing functionality (placeholder links only)"
+  - "Performance optimizations beyond basic scroll detection"
+  - "Alternative navigation styles or themes"
+  - "JavaScript framework integration"
+  - "Advanced animation effects beyond scroll shadow"
+complexityBudget:
+  maxNewFunctions: 1
+  maxNewFiles: 0
+  maxLinesOfCode: 50
+  maxDependencies: 0

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Command Navigation - Concept 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        /* Navigation as Terminal Command Bar */
+        .terminal-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #0d1117;
+            border-bottom: 1px solid #30363d;
+            padding: 0.75rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .terminal-nav.scrolled {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .terminal-prompt {
+            color: #58a6ff;
+            font-size: 0.9rem;
+        }
+
+        .terminal-commands {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .terminal-commands a {
+            color: #c9d1d9;
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .terminal-commands a::before {
+            content: '$ ';
+            color: #7d8590;
+        }
+
+        .terminal-commands a:hover {
+            color: #58a6ff;
+            background: rgba(88, 166, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .terminal-commands a:hover::after {
+            content: '_';
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Main Content Area */
+        .main-content {
+            padding-top: 70px; /* Space for navigation */
+        }
+
+        .hero-section {
+            height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #21262d 100%);
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(56, 139, 253, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(40, 167, 69, 0.1) 0%, transparent 50%);
+            animation: pulse 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            text-align: left;
+            max-width: 800px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            background: rgba(13, 17, 23, 0.8);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: #21262d;
+            border-radius: 8px 8px 0 0;
+            margin: -2rem -2rem 1rem -2rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27ca3f; }
+
+        .terminal-title {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: #7d8590;
+        }
+
+        .prompt-line {
+            color: #58a6ff;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .hero-text {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: bold;
+            margin-bottom: 2rem;
+            color: #58a6ff;
+        }
+
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            background: #0d1117;
+        }
+
+        .content-section p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            color: #8b949e;
+            line-height: 1.7;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .content-section p::before {
+            content: '// ';
+            color: #7d8590;
+            font-family: 'Consolas', monospace;
+        }
+    </style>
+</head>
+<body>
+    <nav class="terminal-nav" id="terminalNav">
+        <div class="terminal-prompt">user@localhost:~/projects$</div>
+        <ul class="terminal-commands">
+            <li><a href="#home">./home.sh</a></li>
+            <li><a href="#about">./about.sh</a></li>
+            <li><a href="#works">./works.sh</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="terminal-title">hero-animation.html</div>
+                </div>
+                <div class="prompt-line">user@localhost:~/projects$ echo "Welcome to My Page"</div>
+                <h1 class="hero-text">Welcome to My Page</h1>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <p>This concept showcases terminal command navigation that creates seamless integration with the hero terminal theme.</p>
+            <p>Navigation links are styled as executable shell scripts with interactive terminal cursor effects on hover.</p>
+            <p>The command prompt branding maintains the terminal metaphor throughout the user experience.</p>
+            <p>Scroll down to see the shadow effect appear on the navigation bar.</p>
+            <p>This approach maximizes pattern reuse from the existing terminal styling while meeting PRD requirements.</p>
+        </section>
+    </main>
+
+    <script>
+        // Scroll detection for shadow effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('terminalNav');
+            if (window.scrollY > 0) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

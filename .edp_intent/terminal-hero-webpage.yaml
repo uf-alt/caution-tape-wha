@@ -1,0 +1,101 @@
+version: "1.0.0"
+generatedBy: "edp-6-mcp"
+timestamp: "2025-09-21T17:18:00Z"
+originalIntent: "do_pla @.superdesign\\design_iterations\\ide_terminal_1.html"
+scope:
+  allowedPaths:
+    - "html/index.html"
+    - "css/styles.css"
+    - "js/script.js"
+  forbiddenPaths:
+    - ".superdesign/"
+    - ".git/"
+    - ".claude/"
+    - "hero_text_animation_prd.md"
+    - ".mcp.json"
+  newFiles:
+    - "html/index.html"
+    - "css/styles.css"
+    - "js/script.js"
+apiContracts:
+  - name: "TerminalWindow"
+    type: "html-component"
+    params:
+      - name: "headerDots"
+        type: "element"
+      - name: "titleBar"
+        type: "string"
+    returns: "terminal-styled-container"
+    required: true
+  - name: "TypewriterAnimation"
+    type: "css-animation"
+    params:
+      - name: "characterDelay"
+        type: "duration"
+      - name: "character"
+        type: "string"
+    returns: "void"
+    required: true
+  - name: "BlinkingCursor"
+    type: "css-animation"
+    params:
+      - name: "blinkRate"
+        type: "duration"
+    returns: "visual-cursor-effect"
+    required: true
+  - name: "ButtonHoverEffect"
+    type: "css-pseudo-class"
+    params:
+      - name: "hoverState"
+        type: "boolean"
+    returns: "terminal-styled-button-feedback"
+    required: true
+acceptanceCriteria:
+  - id: "AC-001"
+    description: "Terminal window visual design matches ide_terminal_1.html exactly"
+    given: "Page loads in browser"
+    when: "User views hero section"
+    then: "Terminal window with red/yellow/green dots and title bar displays correctly"
+  - id: "AC-002"
+    description: "Command prompt line displays before animation"
+    given: "Page loads completely"
+    when: "User views terminal content"
+    then: "Prompt line 'user@localhost:~/projects$ echo Welcome to My Page' is visible"
+  - id: "AC-003"
+    description: "Typewriter animation functions with proper timing"
+    given: "Page loads and animations start"
+    when: "Hero text animation executes"
+    then: "Each character appears sequentially with 0.1s intervals starting at 0.5s delay"
+  - id: "AC-004"
+    description: "Blinking cursor appears after text completion"
+    given: "Typewriter animation completes"
+    when: "All characters are visible"
+    then: "Blue blinking cursor appears and continues blinking"
+  - id: "AC-005"
+    description: "Button hover effects work with terminal styling"
+    given: "Button is visible and interactive"
+    when: "User hovers over execute_next button"
+    then: "Blue glow effect and background color change applied"
+  - id: "AC-006"
+    description: "Content section includes comment-style prefixes"
+    given: "Page scrolls to content area"
+    when: "User views lorem ipsum text"
+    then: "Each paragraph prefixed with '// ' in gray terminal comment style"
+  - id: "AC-007"
+    description: "File structure follows PRD requirements"
+    given: "Implementation is complete"
+    when: "Project structure is examined"
+    then: "Files exist in html/, css/, js/ folders with proper linking"
+nonGoals:
+  - "Mobile responsiveness (desktop-only per PRD)"
+  - "Alternative animation styles (minimalist, dynamic, or elegant concepts)"
+  - "External library dependencies (monospace fonts use system fallbacks)"
+  - "Advanced JavaScript functionality beyond basic button interaction"
+  - "SEO optimization or meta tag enhancement"
+  - "Performance optimization beyond CSS animation best practices"
+  - "Real terminal functionality or command execution"
+complexityBudget:
+  maxNewFunctions: 2
+  maxNewFiles: 3
+  maxLinesOfCode: 350
+  maxDependencies: 0

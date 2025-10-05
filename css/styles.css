@@ -12,8 +12,80 @@ body {
     overflow-x: hidden;
 }
 
+/* Minimal Navigation */
+.minimal-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(13, 17, 23, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #21262d;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.minimal-nav.scrolled {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    background: rgba(13, 17, 23, 0.98);
+}
+
+.brand {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #58a6ff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.brand:hover {
+    color: #79c0ff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #c9d1d9;
+    text-decoration: none;
+    position: relative;
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #58a6ff;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #58a6ff;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.main-content {
+    padding-top: 80px;
+}
+
 .hero-section {
-    height: 100vh;
+    height: calc(100vh - 80px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -93,7 +165,7 @@ body {
     font-size: clamp(2rem, 6vw, 3.5rem);
     font-weight: bold;
     margin-bottom: 2rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.0em;
     color: #58a6ff;
 }
 
